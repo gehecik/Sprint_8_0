@@ -8,9 +8,10 @@ public class Account {
     }
 
     public boolean checkNameToEmboss() {
-//        if (name.chars().filter(ch -> ch == ' ').count() != 1) {
-//            return false;
-//        }
+        if (name == null || name.isBlank()) {
+            return false;
+        }
+
         return checkLength(name) && checkNameRe(name);
     }
 
@@ -20,6 +21,9 @@ public class Account {
     }
 
     public boolean checkNameRe(String name) {
+//        if (name.chars().filter(ch -> ch == ' ').count() != 1) {
+//            return false;
+//        }
         return name.matches("^[^ ]{1,17} [^ ]+$");
     }
 
