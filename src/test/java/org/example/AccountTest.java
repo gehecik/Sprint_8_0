@@ -1,22 +1,21 @@
-package org.exemple;
+package org.example;
 
-import org.example.Account;
-import org.junit.jupiter.api.Test;
+import io.qameta.allure.Description;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-import org.junit.jupiter.params.provider.NullAndEmptySource;
-import org.junit.jupiter.params.shadow.com.univocity.parsers.annotations.NullString;
 
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class AccountTest {
 
     @ParameterizedTest
     @MethodSource("nameData")
+    @DisplayName("Test account")
+    @Description("Test account")
     public void checkAccountValidNameTest(String name, boolean expected) {
         Account account = new Account(name);
 
